@@ -3,7 +3,6 @@ import os
 import json
 import pprint
 
-# user_append_dir = 
 STORAGE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "storage")
 MAYA_FILES_PATH = os.path.join(STORAGE_PATH, "files")
 
@@ -13,8 +12,12 @@ def initDirectory(directory):
 	if not os.path.exists(directory):
 		os.makedirs(directory)
 
+def deleteFile(file_path):
+	if os.path.exists(file_path):
+		os.remove(file_path)
 
-class ControllerLibrary(dict):
+
+class MeshLibrary(dict):
 
 
 	def _getStoragePath(self, file):
@@ -36,10 +39,19 @@ class ControllerLibrary(dict):
 	def saveScreenshot(self, file_name):
 		screenshot_path = self._getStoragePath(f"{file_name}.jpg")
 		original_format = cmds.getAttr('defaultRenderGlobals.imageFormat')
+
+		active_panel = cmds.getPanel(withFocus=True)
+		cam = cmds.modelEditor(active_panel, q=True, camera=True)
+		view_pos = cmds.xform(cam, q=True, ws=True, t=True)
+		view_focus = cmds.getAttr(f"{cam}.centerOfInterest")
+
 		cmds.viewFit()
 		cmds.setAttr('defaultRenderGlobals.imageFormat', 8)
 		cmds.playblast(completeFilename=screenshot_path, forceOverwrite=True, format='image', width=200, height=200, percent=100, showOrnaments=False, startTime=1, endTime=1, viewer=False)
+
 		cmds.setAttr('defaultRenderGlobals.imageFormat', original_format)
+		cmds.setAttr(f"{cam}.centerOfInterest", view_focus)
+		cmds.xform(cam, ws=True, t=view_pos)
 		return screenshot_path
 		
 
@@ -57,6 +69,16 @@ class ControllerLibrary(dict):
 
 		self.saveInfoFile(file_name, **data)
 
+	
+	def deleteMayaFile(self, file_name):
+		maya_file = self._getStoragePath(f"{file_name}.ma")
+		data_file = self._getStoragePath(f"{file_name}.json")
+		screenshot_file = self._getStoragePath(f"{file_name}.jpg")
+		deleteFile(maya_file)
+		deleteFile(data_file)
+		deleteFile(screenshot_file)
+		self.pop(file_name)
+			
 
 	def findMayaFiles(self):
 		self.clear()
@@ -78,7 +100,6 @@ class ControllerLibrary(dict):
 			else:
 				self.saveInfoFile(file_name)
 
-		pprint.pprint(self)
 
 	def loadMayaFile(self, file_name, use_namespace=False):
 		self.findMayaFiles()

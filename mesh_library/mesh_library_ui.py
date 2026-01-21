@@ -1,15 +1,16 @@
 import pprint
 from maya import cmds
-from controller_library import controller_library
-# from Qt import QtCore, QtGui
+from mesh_library.mesh_library import MeshLibrary
 from Qt import QtWidgets, QtCore, QtGui
 
-class ControllerLibraryUI(QtWidgets.QDialog):
+class MeshLibraryUI(QtWidgets.QDialog):
+
 
 	def __init__(self):
 		super().__init__()
-		self.setWindowTitle("Controller Library")
-		self.library = controller_library.ControllerLibrary()
+		self.library = MeshLibrary()
+		self.setWindowTitle("Mesh Library")
+		self.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint)
 		self.build()
 		self.populate()
 
@@ -40,9 +41,13 @@ class ControllerLibraryUI(QtWidgets.QDialog):
 		footer_layout = QtWidgets.QHBoxLayout(footer_widget)
 		main_layout.addWidget(footer_widget)
 
-		import_button = QtWidgets.QPushButton('import')
+		import_button = QtWidgets.QPushButton('Import')
 		import_button.clicked.connect(self.load)
 		footer_layout.addWidget(import_button)
+
+		delete_button = QtWidgets.QPushButton('Delete')
+		delete_button.clicked.connect(self.delete)
+		footer_layout.addWidget(delete_button)
 
 		refresh_button = QtWidgets.QPushButton('Refresh')
 		refresh_button.clicked.connect(self.populate)
@@ -56,10 +61,17 @@ class ControllerLibraryUI(QtWidgets.QDialog):
 		current_item = self.list_widget.currentItem()
 		if not current_item:
 			return
-		
 		name = current_item.text()
-
 		self.library.loadMayaFile(name)
+
+	
+	def delete(self):
+		current_item = self.list_widget.currentItem()
+		if not current_item:
+			return
+		name = current_item.text()
+		self.library.deleteMayaFile(name)
+		self.populate()
 
 	def save(self):
 		name = self.save_name_field.text()
@@ -86,7 +98,7 @@ class ControllerLibraryUI(QtWidgets.QDialog):
 			item.setToolTip(pprint.pformat(data))
 
 
-def spawn_window():
-	window = ControllerLibraryUI()
+def init():
+	window = MeshLibraryUI()
 	window.show()
 	return window
