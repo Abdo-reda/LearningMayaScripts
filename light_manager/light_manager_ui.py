@@ -5,7 +5,6 @@ from  functools import partial
 import logging
 from maya import OpenMayaUI as omui
 
-DOCK_NAME = 'LightManagerDock'
 
 try: 
     if "PySide" in Qt.__binding__: #PySide, PySide2, PySide6
@@ -26,17 +25,6 @@ def getMayaMainWindow():
 	ptr = wrapInstance(int(win), QtWidgets.QMainWindow)
 	return ptr
 
-def getMayaDock():
-	ctrl = pm.workspaceControl(DOCK_NAME, dockToMainWindow=('right', 1), label="Light Manager")
-	qt_ctrl = omui.MQtUtil_findControl(ctrl)
-	ptr = wrapInstance(int(qt_ctrl), QtWidgets.QWidget)
-	return ptr
-
-def deleteMayaDock():
-	if pm.workspaceControl(DOCK_NAME, query=True, exists=True):
-		pm.deleteUI(DOCK_NAME)
-
-
 class LightManagerUI(QtWidgets.QDialog):
 
 	LIGHT_TYEPS = {
@@ -48,7 +36,7 @@ class LightManagerUI(QtWidgets.QDialog):
 	}
 
 
-	def __init__(self, dock=True):
+	def __init__(self):
 
 		parent = getMayaMainWindow()
 		super().__init__(parent=parent)
