@@ -6,7 +6,7 @@ class BaseWindow:
 	def __init__(self):
 		self.window = None
 
-	def build(self, width = 200, height=100):
+	def build(self, width=200, height=100):
 		self.window = cmds.window(self.WINDOW_NAME, widthHeight=(width, height))
 
 	def reset(self, *args):

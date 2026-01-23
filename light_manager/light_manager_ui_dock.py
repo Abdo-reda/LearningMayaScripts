@@ -128,8 +128,12 @@ class LightManagerUI(QtWidgets.QWidget):
 		with open(browsed_files[0], 'r') as f:
 			light_data = json.load(f)
 		
-		for light_name, info in light_data.items():
-			for
+		for light_name, data in light_data.items():
+			intensity = data.get('intensity')
+			color = data.get('color')
+			type = data.get('type')
+			translate = data.get('translate')
+			rotate = data.get('rotate')
 
 	def createLight(self):
 		light_type = self.light_select.currentText()
