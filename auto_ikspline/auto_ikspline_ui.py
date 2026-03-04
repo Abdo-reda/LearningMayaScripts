@@ -25,12 +25,6 @@ class AutoIKSplineUI(BaseWindow):
 		cmds.text(label="Number of IK Spline joints")
 		self.gear_slider = cmds.intSliderGrp(field=True,minValue=2, maxValue=50, value=self.iksplin_joints, step=1, dragCommand=self.updateIkSplineJoints)
 
-		# cmds.button(label="Generate Gear", height=40, command=self.createGear)
-		# cmds.text(label="Number of gears")
-		# self.gear_slider = cmds.intSliderGrp(field=True,minValue=0, maxValue=50, value=self.gears, step=1, dragCommand=self.updateGears)
-		# cmds.text(label="Length")
-		# self.length_slider = cmds.floatSliderGrp(field=True, minValue=0, maxValue=10.0, value=self.length, step=0.1, dragCommand=self.updateLength)
-		# cmds.button(label="Generate Gear", height=40, command=self.createGear)
 	
 	def updateIkSplineJoints(self, joints_count):
 		self.auto_ikspline.create_joints(number=joints_count)

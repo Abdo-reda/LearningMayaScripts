@@ -10,14 +10,14 @@ logger.setLevel(logging.DEBUG)
 
 # NO EDGE IS SELECTED [SET EDGE] [UNSET]
 # IK SPLINE JOINTS SECTION
-	# SLIDER FOR NUMBER OF JOINTS (Min 2, Max 100) //default 7
+	# SLIDER FOR NUMBER OF JOINTS (Min 2, Max 50) //default 7
 	# NAME
 	# RADIUS
 	# Orient last joint
 # IK HANDLER SECTION
 	# Number of Spans min 1-4
 # IK Joints Section
-	# Slider for number of joints (Min 2, Max 50) //default 3
+	# Slider for number of joints (Min 2, Max 25) //default 3
 	# NAME
 	# RADIUS
 # Controls Section
@@ -25,6 +25,7 @@ logger.setLevel(logging.DEBUG)
 	# SIZE
 	# COLOR
 #//generate button?
+
 
 class AutoIKSpline():
 
@@ -69,23 +70,6 @@ class AutoIKSpline():
 		self.temp_curve = cmds.curve(p=loop_centers, degree=1)
 
 
-	# def get_loop_center(self, edge_loop_selection):
-	# 	verts = cmds.polyListComponentConversion(edge_loop_selection, toVertex=True)
-	# 	verts = cmds.ls(verts, flatten=True)
-
-	# 	total_x = total_y = total_z = 0
-	# 	num_verts = len(verts)
-
-	# 	for vtx in verts:
-	# 		pos = cmds.xform(vtx, query=True, translation=True, worldSpace=True)
-	# 		total_x += pos[0]
-	# 		total_y += pos[1]
-	# 		total_z += pos[2]
-
-	# 	center = (total_x / num_verts, total_y / num_verts, total_z / num_verts)
-	# 	return center
-
-
 	def get_ring_centers(self, obj_name, selected_ring):
 		loop_centers = []
 		for edge in selected_ring:
@@ -116,7 +100,7 @@ class AutoIKSpline():
 		self.existing_joints = []
 		for i, joint_pos in enumerate(joint_positions):
 			point = cmds.pointOnCurve(self.temp_curve, pr=joint_pos, turnOnPercentage=True, top=True)
-			new_joint = cmds.joint(p=point, name=f"{name}_jnt{i}")
+			new_joint = cmds.joint(p=point, name=f"{name}_jnt_{i}")
 			self.existing_joints.append(new_joint)
 			cmds.setAttr(f"{new_joint}.radius", radius)
 
