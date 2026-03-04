@@ -24,3 +24,5 @@ def create_simple_rig():
 	for cur_select in selection:
 		create_single_rig(cur_select)
 
+
+create_simple_rig()
